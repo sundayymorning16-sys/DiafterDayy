@@ -52,7 +52,7 @@ $('galleryEditor').onclick=e=>{let i=e.target.dataset.delMedia;if(i!==undefined)
 $('saveLetter').onclick=()=>{data.letter=$('editLetter').value;data.sign=$('editSign').value;save();alert('Love letter disimpan.')};
 $('addBucket').onclick=()=>{let v=$('newBucket').value.trim();if(v){data.bucket.push(v);$('newBucket').value='';save();renderEditors()}};
 $('bucketEditor').onclick=e=>{let i=e.target.dataset.delBucket;if(i!==undefined){data.bucket.splice(+i,1);save();renderEditors()}};
-$('musicFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>2_000_000){alert('File musik demo maksimal 2MB.');return}data.songData=await new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)});data.songTitle=f.name;save();$('musicTitle').value=f.name};
+$('musicFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>100_000_000){alert('File musik demo maksimal 2MB.');return}data.songData=await new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)});data.songTitle=f.name;save();$('musicTitle').value=f.name};
 $('saveMusicTitle').onclick=()=>{data.songTitle=$('musicTitle').value;save();alert('Judul lagu disimpan.')};
 $('changePin').onclick=()=>{let p=$('newPin').value;if(p.length<8){alert('PIN minimal 8 karakter.');return}localStorage.setItem(PINKEY,p);$('newPin').value='';alert('PIN demo diperbarui.')};
 $('resetSite').onclick=()=>{if(confirm('Hapus seluruh data lokal website ini?')){localStorage.removeItem(KEY);data=structuredClone(defaults);save();fillEditors()}};
